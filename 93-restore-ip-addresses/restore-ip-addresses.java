@@ -1,47 +1,55 @@
 class Solution {
-    public List<String> restoreIpAddresses(String s) {
-        if (s.length() < 4 || s.length() > 12) {
-            return new ArrayList<>();
-        }
 
-        List<String> res = new ArrayList<>();
-        solve(0,0,new StringBuilder(),s,res);
-        return res;
+  public List<String> restoreIpAddresses(String s) {
+    if (s.length() < 4 || s.length() > 12) {
+      return new ArrayList<>();
     }
 
-    private void solve(int pos,int octetCnt,StringBuilder currIP,String s,List<String> res) {
-        if (currIP.length() - 4 == s.length()) {
-            String validIP = new String(currIP);
-            validIP = validIP.substring(0,validIP.length()-1);
-            res.add(validIP);
-            return;
-        }
+    List<String> res = new ArrayList<>();
+    solve(0, 0, new StringBuilder(), s, res);
+    return res;
+  }
 
-        if (octetCnt >= 4) {
-            return;
-        }
-
-        for (int i=pos;i<s.length();i++) {
-            String currOctet = s.substring(pos,i+1);
-            if (isValid(currOctet)) {
-                currIP.append(currOctet).append(".");
-                solve(i+1,octetCnt+1,currIP,s,res);
-                currIP.delete(currIP.length() - currOctet.length()-1, currIP.length());
-            }
-        }
+  private void solve(
+    int pos,
+    int octetCnt,
+    StringBuilder currIP,
+    String s,
+    List<String> res
+  ) {
+    if (currIP.length() - 4 == s.length()) {
+      String validIP = new String(currIP);
+      validIP = validIP.substring(0, validIP.length() - 1);
+      res.add(validIP);
+      return;
     }
-    
 
-    private boolean isValid(String octet) {
-        if (octet.length() > 3 || (octet.length() > 1 && octet.charAt(0) == '0')) {
-            return false;
-        }
-
-        int num = Integer.parseInt(octet);
-        return (num <= 255);
+    if (octetCnt >= 4) {
+      return;
     }
+
+    for (int i = pos; i < s.length(); i++) {
+      String currOctet = s.substring(pos, i + 1);
+      if (isValid(currOctet)) {
+        currIP.append(currOctet).append(".");
+        solve(i + 1, octetCnt + 1, currIP, s, res);
+        currIP.delete(
+          currIP.length() - currOctet.length() - 1,
+          currIP.length()
+        );
+      }
+    }
+  }
+
+  private boolean isValid(String octet) {
+    if (octet.length() > 3 || (octet.length() > 1 && octet.charAt(0) == '0')) {
+      return false;
+    }
+
+    int num = Integer.parseInt(octet);
+    return num <= 255;
+  }
 }
-
 
 /*
 pos to i
